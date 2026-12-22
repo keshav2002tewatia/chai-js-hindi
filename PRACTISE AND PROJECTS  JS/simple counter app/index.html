@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+  /* box-sizing: border-box;
+  margin: 0;
+  padding: 0; */
+}
+body {
+     background-color: #212121;
+        
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.buttons{
+    display: flex;
+    gap: 10px;
+}
+#countDisplay{
+    color: antiquewhite;
+}
+#decBtn{
+    margin: 1px;
+}
+h2{font-size: 50px;}
+    </style>
+</head>
+<body>
+   
+  <h2 id="countDisplay">0</h2>
+  <div class="buttons">
+    <button id="decBtn" type="button">-</button>
+    <button id="incBtn" type="button">+</button>
+    <button id="resetBtn" type="button">Reset</button>
+  </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
