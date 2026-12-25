@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #clock{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>clock</h1>
+    <h2 id="clock"></h2>
+    <h2 id="date"></h2>
+
+    <script>
+ let para = document.getElementById("clock")
+ let datepara = document.getElementById("date")
+        
+setInterval(function(){
+    let time = new Date()
+    para.innerHTML = time.toLocaleTimeString();
+},1000)
+        setInterval(function(){
+            let date = new Date()
+            datepara.innerHTML = date.toLocaleDateString();
+        },1000)
+    </script>
+</body>
+</html>
