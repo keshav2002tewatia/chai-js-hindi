@@ -1,50 +1,3 @@
-// const amountInput = document.querySelector("#amountInput")
-// const catInput = document.querySelector("#catInput")
-// const addBtn = document.querySelector("#addBtn")
-// const list = document.querySelector("#expenseList")
-// const totalEl = document.querySelector("#total")
-
-// let expenses = []
-
-// function renderExpenses() {
-//   list.innerHTML = expenses
-//     .map(function (item, index) {
-//       return (
-//         "<li>₹" +
-//         item.amount +
-//         " - " +
-//         item.category +
-//         " <button onclick='deleteExpense(" +
-//         index +
-//         ")'>X</button></li>"
-//       )
-//     })
-//     .join("")
-
-//   let sum = 0
-//   for (let i = 0; i < expenses.length; i++) {
-//     sum = sum + expenses[i].amount
-//   }
-//   totalEl.textContent = sum
-// }
-
-// addBtn.addEventListener("click", function () {
-//   const amount = Number(amountInput.value)
-//   const category = catInput.value
-
-//   if (amount <= 0) return
-
-//   expenses.push({ amount: amount, category: category })
-//   amountInput.value = ""
-//   renderExpenses()
-// })
-
-// function deleteExpense(index) {
-//   expenses.splice(index, 1)
-//   renderExpenses()
-// }
-
-
 
 const amountInput = document.querySelector("#amountInput")
 const catInput = document.querySelector("#catInput")
@@ -53,6 +6,7 @@ const list = document.querySelector("#expenseList")
 const totalEl = document.querySelector("#total")
 
 let expense = JSON.parse(localStorage.getItem("expense")) || []
+let activeFilter = "All"
 
     addBtn.addEventListener("click",function(){
          let amntvlue =  Number(amountInput.value)
@@ -69,10 +23,24 @@ localStorage.setItem("expense", JSON.stringify(expense))
         amountInput.value = ""
         render()
     })
-    
+    function setFilter(category){
+activeFilter = category
+render()
+    }
+    function deleteExpense(index){
+expense.splice(index, 1)
+localStorage.setItem("expense", JSON.stringify(expense))
+render()
+    }
 function render(){
-         list.innerHTML =   expense.map((item)=>`<li>${item.amount} - ${item.category}</li>`).join("")
-        let total = expense.reduce((acc,item)=> acc + item.amount,0)
+  let filterExpense = expense
+  if(activeFilter !== "All"){
+    filterExpense = expense.filter(function(item){
+      return item.category === activeFilter
+    })
+  }
+         list.innerHTML =   filterExpense.map((item, index)=>`<li>${item.amount} - ${item.category} <button onclick="deleteExpense(${index})">Delete</button></li>`).join("")
+        let total = filterExpense.reduce((acc,item)=> acc + item.amount,0)
         totalEl.textContent = total
 }
 render()
