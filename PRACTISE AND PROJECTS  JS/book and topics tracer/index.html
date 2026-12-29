@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Study Tracker</h1>
+</header>
+<main>
+    <section>
+        <input id="Topics" type="text" placeholder="Topics">
+        <select name="" id="Option">
+            <option value="History (Specturm)">History (Specturm)</option>
+            <option value="polity(M Lakshmikant)">polity(M Lakshmikant)</option>
+            <option value="Geograpphy(Ncerts)">Geograpphy(Ncerts)</option>
+            <option value="Philosphy">Philosphy</option>
+        </select>
+<button id="Btn">Add</button>
+    </section>
+<br></br>
+    <section>
+        <button onclick="SetButton('All')">All</button>
+        <button onclick="SetButton('History (Specturm)')">History (Specturm)</button>
+        <button onclick="SetButton('polity(M Lakshmikant)')">polity(M Lakshmikant)</button>
+        <button onclick="SetButton('Geograpphy(Ncerts)')">Geograpphy(Ncerts)</button>
+        <button onclick="SetButton('Philosphy')">Philosphy</button>
+    </section>
+<h2 id="count"></h2>
+
+<p id="list"></p>
+
+</main>
+
+
+   <script src="script.js"></script> 
+</body>
+</html>

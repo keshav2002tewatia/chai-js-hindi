@@ -19,7 +19,6 @@ localStorage.setItem("topics", JSON.stringify(topics))
 input.value = ""
 render()
 })
-
 function removeTopics(index){
 topics.splice(index, 1)
 localStorage.setItem("topics", JSON.stringify(topics))
@@ -40,6 +39,3 @@ list.innerHTML= fullTopics.map((item, index)=>`<li>${item.inputwrite} - ${item.o
 let total = fullTopics.reduce((acc, item)=>acc + 1,0)
 count.innerHTML = total}
 render()
-
-
-
